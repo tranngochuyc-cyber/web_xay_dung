@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hien-nang.example/sitemap.xml

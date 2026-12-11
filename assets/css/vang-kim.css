@@ -1,0 +1,69 @@
+/* vang-kim.css — giao diện tùy chọn "vàng kim" của tao-web.py: tông nhấn theo bảng màu "Light Yellow and Brown" (#FFE998 → #57370D).
+   Bật bằng site.json: "thuong_hieu": {"mau": {"giao_dien": "vang-kim"}} (xem references/hop-dong-du-lieu.md).
+   Áp cho chữ nhấn, menu, nút, icon, viền, logo. KHÔNG áp cho ảnh. Làm cho web Hiên Nắng (Huy duyệt 2026-12-10).
+   tao-web.py chép tệp này vào assets/css/ và nạp SAU style.css, nên chỉ ghi đè; dải màu SVG cho icon và logo (#vk-ico, #vk-ico-toi,
+   #vk-logo, #vk-logo-chu), màu logo, favicon, theme-color và <meta name="color-scheme"> do tao-web.py sinh (GIAO_DIEN["vang-kim"]).
+
+   Quy tắc tương phản (WCAG 2.2 AA, tính trên từng điểm dừng của dải màu; giữa hai điểm dừng độ sáng đổi đơn điệu):
+   - chữ nhỏ trên nền sáng (trắng, kem #F4F0EC): chỉ dải tối #57370D–#8A6422, mọi điểm >= 4,5:1 (thấp nhất 4,72);
+   - chữ lớn trên nền sáng: sáng nhất #A87D2C, mọi điểm >= 3:1 (thấp nhất 3,29);
+     số đo thật bằng kiem-web.mjs 2026-12-10: tiêu đề nhấn trên thẻ kính của hero (kính trắng 80% phủ ảnh) chỉ p5 3,36 (thấp nhất 3,11) ở 390 px,
+     vẫn đạt 3:1 nhưng sát; đặt chữ vàng lớn lên nền tối hơn kem thì phải đo lại;
+   - chữ trên nền tối (#302F29, #2C2219): dải #C49A48–#FFE998 (thấp nhất 5,15); trên ô đồng của menu: #E9CD7E–#FFE998 (thấp nhất 6,9);
+   - nút vàng: chữ #2E1C05 trên dải #FFE998–#B8893A (thấp nhất 5,2). */
+
+:root{
+  color-scheme:only light; /* web chỉ có giao diện sáng; tao-web.py thêm cả <meta name="color-scheme" content="only light"> */
+  --vk-1:#FFE998; --vk-2:#E9CD7E; --vk-3:#C49A48; --vk-4:#A87D2C; --vk-5:#8A6422; --vk-6:#6B4813; --vk-7:#57370D; --vk-8:#2E1C05;
+  /* token của bộ công cụ trỏ sang tông vàng kim (màu đặc; cũng là màu dự phòng khi trình duyệt không cắt nền theo chữ) */
+  --nhan:#A87D2C; --nhan-chu:#7A5518; --nhan-sang:#E9CD7E; --nhan-nut:#57370D; --nhan-nav:#6B4813;
+  --nut-1:#A87D2C; --nut-2:#8A6422; --nut-rgb:87 55 13;
+  /* dải màu */
+  --vk-chu-nho:linear-gradient(100deg,#57370D 0%,#7A5518 38%,#8A6422 52%,#6B4813 100%);
+  --vk-chu-lon:linear-gradient(100deg,#57370D 0%,#8A6422 28%,#A87D2C 48%,#8A6422 68%,#57370D 100%);
+  --vk-chu-toi:linear-gradient(100deg,#C49A48 0%,#FFE998 42%,#E9CD7E 62%,#C49A48 100%);
+  --vk-chu-o:linear-gradient(100deg,#E9CD7E 0%,#FFE998 45%,#F3DC8E 70%,#E9CD7E 100%);
+  --vk-nen:linear-gradient(120deg,#FFE998 0%,#EED68A 30%,#D3AE5C 65%,#B8893A 100%);
+}
+
+/* ---------- Nút (nền vàng kim, chữ nâu đậm) ---------- */
+.btn{background:var(--vk-nen);background-size:200% 100%;background-position:0 0;color:var(--vk-8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(87,55,13,.3),0 12px 28px rgba(87,55,13,.26);
+  transition:transform .35s,box-shadow .35s,background-position .6s}
+.btn:hover{background-position:100% 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(87,55,13,.35),0 20px 40px rgba(87,55,13,.34)}
+.btn--vien{background:#fff;color:var(--vk-7);box-shadow:inset 0 0 0 2px var(--vk-4),0 8px 20px rgba(87,55,13,.08)}
+.btn--vien:hover{background:#FFFAEE;box-shadow:inset 0 0 0 2px var(--vk-6),0 14px 28px rgba(87,55,13,.16)}
+.tin__dm{background:var(--vk-nen);color:var(--vk-8)}
+.burger{background:var(--vk-nen);color:var(--vk-8);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(87,55,13,.25)}
+[data-fab] a{color:var(--vk-6)}
+.goi--nb{border-color:var(--vk-3)}
+:focus-visible{outline-color:var(--vk-5)}
+
+/* ---------- Icon: nét vàng kim (dải định nghĩa trong <svg> tao-web.py chèn đầu <body>) ---------- */
+.stat .ico,.dv .ico,.qt .ico,.chot-3 .ico,.meta .ico,.tick .ico,.lh-list .ico{stroke:url(#vk-ico) #A87D2C}
+.ft .ico{stroke:url(#vk-ico-toi) #E9CD7E}
+
+/* CHU-KIM-BAT-DAU — chữ vàng kim (nền cắt theo chữ).
+   Bộ kiem-web hiện chưa hiểu background-clip:text (đọc dải màu như màu nền), nên khối này được bỏ ra khi chạy kiểm
+   bản "chữ đặc"; tương phản của khối này tính theo điểm dừng ở đầu tệp. */
+.nav a,.da h3,
+.nhan-chu,.cam-ket b,.goi__gia,
+.sec--toi .nhan-chu,.chot-toi .nhan-chu,.ft h2{
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+/* phần tử con có màu riêng (nhãn "Mẫu thử", chữ "Từ", đơn vị giá) giữ màu của nó */
+:is(.nav a,.da h3,.nhan-chu,.cam-ket b,.goi__gia,.ft h2) *{-webkit-text-fill-color:currentColor}
+.nav a,.da h3{background-image:var(--vk-chu-nho);color:var(--vk-7)}
+.nhan-chu,.cam-ket b,.goi__gia{background-image:var(--vk-chu-lon);color:var(--vk-6)}
+.sec--toi .nhan-chu,.chot-toi .nhan-chu,.ft h2{background-image:var(--vk-chu-toi);color:var(--vk-2)}
+
+/* Menu: mục đang mở là ô đồng đậm, chữ vàng sáng; rê chuột là ô kem. Ô nền nằm ở ::before để không che chữ cắt nền. */
+.nav a{position:relative}
+.nav a::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .25s}
+.nav a:hover,.nav a[aria-current=page]{background-color:transparent;-webkit-background-clip:text;background-clip:text}
+.nav a:hover{background-image:var(--vk-chu-nho)}
+.nav a:hover::before{opacity:1;background:var(--nen-kem)}
+.nav a[aria-current=page]{background-image:var(--vk-chu-o);color:var(--vk-1)}
+.nav a[aria-current=page]::before{opacity:1;background:linear-gradient(135deg,#57370D 0%,#2E1C05 100%);box-shadow:inset 0 0 0 1px rgba(255,233,152,.35)}
+/* CHU-KIM-KET-THUC */
